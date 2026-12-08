@@ -17,7 +17,23 @@
       "tintColor": "f6782e",
       "category": "utilities",
       "screenshotURLs": [],
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-08",
+          "localizedDescription": "Ember 1.0.0.",
+          "downloadURL": "https://github.com/jhueby/ember-mobile/releases/download/v1.0.0/Ember-ios-unsigned-v1.0.0.ipa",
+          "size": 449021,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "version": "1.0.0",
+      "versionDate": "2026-12-08",
+      "versionDescription": "Ember 1.0.0.",
+      "downloadURL": "https://github.com/jhueby/ember-mobile/releases/download/v1.0.0/Ember-ios-unsigned-v1.0.0.ipa",
+      "size": 449021,
+      "minOSVersion": "16.0"
     }
   ]
 }
