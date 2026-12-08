@@ -1,0 +1,85 @@
+name: iOS Release (unsigned IPA)
+
+# Push a tag like v1.2.3, or run this workflow manually with a version.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Marketing version, e.g. 1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve version + build number
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            V="${GITHUB_REF_NAME#v}"
+          else
+            V="${{ github.event.inputs.version }}"
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned archive
+        run: |
+          xcodebuild \
+            -project "Ember.xcodeproj" \
+            -scheme "Ember" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "build/Ember.xcarchive" \
+            MARKETING_VERSION="${{ steps.ver.outputs.version }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package unsigned .ipa
+        id: ipa
+        run: |
+          OUT=$(bash scripts/package-ipa.sh "Ember" "${{ steps.ver.outputs.version }}")
+          echo "path=$OUT" >> "$GITHUB_OUTPUT"
+          echo "size=$(stat -f%z "$OUT")" >> "$GITHUB_OUTPUT"
+
+      - name: Update altstore-source.json
+        run: |
+          python3 scripts/update_source.py \
+            --source altstore-source.json \
+            --version "${{ steps.ver.outputs.version }}" \
+            --build "${{ steps.ver.outputs.build }}" \
+            --size "${{ steps.ipa.outputs.size }}" \
+            --min-os "16.0" \
+            --download-url "https://github.com/${{ github.repository }}/releases/download/v${{ steps.ver.outputs.version }}/$(basename '${{ steps.ipa.outputs.path }}')"
+
+      - name: Commit updated source manifest
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add altstore-source.json
+          git commit -m "chore: altstore source v${{ steps.ver.outputs.version }}" || echo "no source changes"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}" || true
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ steps.ver.outputs.version }}"
+          name: "Ember v${{ steps.ver.outputs.version }}"
+          files: ${{ steps.ipa.outputs.path }}
+          generate_release_notes: true

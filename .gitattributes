@@ -1,0 +1,9 @@
+# Keep shell scripts LF so they run on the macOS/Linux CI runner.
+*.sh text eol=lf
+# Normalize the rest to LF in the repo.
+*.swift text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.py    text eol=lf
+*.png   binary

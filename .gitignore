@@ -1,0 +1,7 @@
+# XcodeGen regenerates this; keep it out of git so diffs stay clean.
+*.xcodeproj/
+build/
+DerivedData/
+.DS_Store
+*.xcuserstate
+xcuserdata/

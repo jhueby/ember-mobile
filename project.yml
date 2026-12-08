@@ -1,0 +1,45 @@
+name: Ember
+options:
+  bundleIdPrefix: com.jhuebner
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+targets:
+  Ember:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jhuebner.ember
+        PRODUCT_NAME: Ember
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Ember
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Ember talks to a user-configurable Ollama endpoint that is plain HTTP
+        # on the LAN, so App Transport Security must allow arbitrary loads.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # iOS 14+ gates direct LAN connections behind the Local Network prompt.
+        NSLocalNetworkUsageDescription: "Ember connects to your Ollama server on your local network to run models and stream replies."
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight

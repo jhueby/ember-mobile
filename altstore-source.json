@@ -1,0 +1,23 @@
+{
+  "name": "Ember",
+  "identifier": "com.jhuebner.ember.altsource",
+  "sourceURL": "https://raw.githubusercontent.com/jhueby/ember-mobile/main/altstore-source.json",
+  "subtitle": "Chat with your local Ollama models",
+  "iconURL": "https://raw.githubusercontent.com/jhueby/ember-mobile/main/Sources/Assets.xcassets/AppIcon.appiconset/icon.png",
+  "website": "https://github.com/jhueby/ember-mobile",
+  "tintColor": "f6782e",
+  "apps": [
+    {
+      "name": "Ember",
+      "bundleIdentifier": "com.jhuebner.ember",
+      "developerName": "Jon Huebner",
+      "subtitle": "Chat with your local Ollama models",
+      "localizedDescription": "Ember is a native iOS chat client for your own local LLMs, served by the home-lab Ollama GPU load balancer. Streaming Markdown replies, a model picker, on-device conversation history, and a privacy-first secure purge. Point it at your LAN, Tailscale, or a Cloudflare-tunneled endpoint.",
+      "iconURL": "https://raw.githubusercontent.com/jhueby/ember-mobile/main/Sources/Assets.xcassets/AppIcon.appiconset/icon.png",
+      "tintColor": "f6782e",
+      "category": "utilities",
+      "screenshotURLs": [],
+      "versions": []
+    }
+  ]
+}
